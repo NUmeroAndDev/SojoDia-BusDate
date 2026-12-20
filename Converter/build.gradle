@@ -1,40 +1,21 @@
-buildscript {
-
-    ext.kotlin_version = '1.2.30'
-    ext.gson_version = '2.8.2'
-
-    repositories {
-        mavenCentral()
-        jcenter()
-    }
-
-    dependencies {
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
+    id 'application'
 }
 
-apply plugin: 'kotlin'
-apply plugin: 'application'
-
-mainClassName = 'converter.MainKt'
+application {
+    mainClass = 'converter.MainKt'
+}
 
 defaultTasks 'run'
 
 repositories {
     mavenCentral()
-    jcenter()
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'com.google.code.gson:gson:2.15.0'
 
-    implementation "com.google.code.gson:gson:$gson_version"
-
-    testImplementation 'junit:junit:4.11'
-    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version"
-}
-
-task wrapper(type: Wrapper) {
-    gradleVersion = "4.1"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit'
 }
