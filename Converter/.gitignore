@@ -4,3 +4,4 @@ build
 *.iml
 /output
 /local.properties
+.DS_Store
